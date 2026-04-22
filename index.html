@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jana! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fffafb;
+            --accent: #e5989b;
+            --text: #6d6875;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- Welcome Screen --- */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #fffafb 0%, #ffedeb 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 1.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .envelope-container { font-size: 80px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* --- Main Content --- */
+        .content { padding: 40px 20px; max-width: 1000px; margin: auto; display: none; }
+
+        #message-section {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            text-align: center;
+            min-height: 150px;
+            margin: 40px auto;
+            color: #b5838d;
+        }
+
+        /* --- Solo Slideshow Section --- */
+        #solo-gallery-section {
+            opacity: 0;
+            transition: all 1.5s ease;
+            margin-bottom: 100px;
+            text-align: center;
+        }
+
+        .gallery-title { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: clamp(2.5rem, 6vw, 3.5rem); 
+            color: var(--accent); 
+            margin: 40px 0; 
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 450px;
+            height: 500px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 10px solid white;
+        }
+
+        .mySlides { display: none; width: 100%; height: 100%; }
+        .mySlides img { width: 100%; height: 100%; object-fit: cover; }
+        .fade { animation: fadeEffect 1s; }
+        @keyframes fadeEffect { from {opacity: 0} to {opacity: 1} }
+
+        /* --- Us Section --- */
+        #us-gallery-section {
+            opacity: 0;
+            transition: all 1.5s ease-in-out;
+            margin-top: 100px;
+            margin-bottom: 200px;
+            text-align: center;
+        }
+
+        .popup-frame {
+            position: relative;
+            width: 320px;
+            height: 400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .usSlides {
+            position: absolute;
+            display: none;
+            width: 100%;
+            background: white;
+            padding: 15px 15px 50px 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .usSlides img { width: 100%; height: 300px; object-fit: cover; }
+
+        .pop-in { 
+            display: block !important;
+            animation: popAction 0.6s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards; 
+        }
+
+        @keyframes popAction {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(var(--rot)); opacity: 1; }
+        }
+
+        /* --- Floating UI --- */
+        .heart { position: fixed; pointer-events: none; z-index: 99; animation: floatUp 4s linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+        
+        .music-player { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+        .music-btn { background: white; border: 1px solid var(--accent); padding: 10px 15px; border-radius: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen" onclick="startExperience()">
+        <div class="envelope-container">🎁</div>
+        <h1 style="font-family:'Dancing Script'; color:var(--accent); font-size:3rem; margin-top:15px;">Happy Birthday Jana! 🎂✨</h1>
+        <p style="letter-spacing:2px; font-size:12px; margin-top:10px; color:#b5838d;">A SPECIAL SURPRISE AWAITS... TAP TO OPEN! 💖</p>
+    </div>
+
+    <audio id="song-message" loop><source src="message-song.mp3" type="audio/mpeg"></audio>
+    <audio id="song-solo" loop><source src="jana-song.mp3" type="audio/mpeg"></audio>
+    <audio id="song-us" loop><source src="us-song.mp3" type="audio/mpeg"></audio>
+
+    <div class="music-player">
+        <button class="music-btn" onclick="toggleAllMusic()">🎵 Mute/Unmute</button>
+    </div>
+
+    <div class="content" id="main-content">
+        <section id="message-section"><p id="typing-text"></p></section>
+
+        <section id="solo-gallery-section">
+            <h2 class="gallery-title">The Birthday Girl 🌸</h2>
+            <div class="slideshow-container">
+                <div class="mySlides fade"><img src="jana-1.jpg"></div>
+                <div class="mySlides fade"><img src="jana-2.jpg"></div>
+                <div class="mySlides fade"><img src="jana-3.jpg"></div>
+                <div class="mySlides fade"><img src="jana-4.jpg"></div>
+                <div class="mySlides fade"><img src="jana-5.jpg"></div>
+            </div>
+        </section>
+
+        <section id="us-gallery-section">
+            <h2 class="gallery-title">Doodi & Jana 🫂</h2>
+            <div class="popup-frame">
+                <div class="usSlides" style="--rot: -4deg;"><img src="us-1.jpg"></div>
+                <div class="usSlides" style="--rot: 3deg;"><img src="us-2.jpg"></div>
+                <div class="usSlides" style="--rot: -2deg;"><img src="us-3.jpg"></div>
+                <div class="usSlides" style="--rot: 5deg;"><img src="us-4.jpg"></div>
+                <div class="usSlides" style="--rot: -3deg;"><img src="us-5.jpg"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const message = "Happy Birthday, Jana! 🥳🎈 You are such an incredible person and a truly amazing friend. 🌟 I'm so lucky to have you in my life and I cherish all the fun memories we've made together! 💖 I hope your day is as bright and wonderful as you are. Here's to more laughter, more adventures, and an amazing year ahead! 🥂✨🍰";
+        let i = 0;
+        let isMuted = false;
+        let messageFinished = false;
+        let soloSlideshowFinishedOnce = false;
+        let usStarted = false;
+
+        const msgSong = document.getElementById('song-message');
+        const soloSong = document.getElementById('song-solo');
+        const usSong = document.getElementById('song-us');
+
+        function startExperience() {
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                if(!isMuted) msgSong.play();
+                typeWriter();
+                startFloatingIcons();
+            }, 1000);
+        }
+
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typing-text").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 55);
+            } else {
+                messageFinished = true;
+                msgSong.pause();
+                if(!isMuted) soloSong.play();
+                document.getElementById('solo-gallery-section').style.opacity = '1';
+                startSoloSlides();
+            }
+        }
+
+        let soloIndex = 0;
+        function startSoloSlides() {
+            let slides = document.getElementsByClassName("mySlides");
+            for (let j = 0; j < slides.length; j++) slides[j].style.display = "none";
+            
+            soloIndex++;
+            
+            if (soloIndex > slides.length) {
+                soloIndex = 1; 
+                soloSlideshowFinishedOnce = true; // Flag that she has seen all solo photos
+            }
+            
+            slides[soloIndex-1].style.display = "block";
+            setTimeout(startSoloSlides, 3000);
+        }
+
+        // Trigger US section only on scroll AND after solo is done
+        window.onscroll = function() {
+            if (soloSlideshowFinishedOnce && !usStarted) {
+                let usSection = document.getElementById('us-gallery-section');
+                let position = usSection.getBoundingClientRect();
+                
+                // If she scrolls near the US section
+                if (position.top < window.innerHeight * 0.75) {
+                    startUsSlides();
+                }
+            }
+        };
+
+        function startUsSlides() {
+            usStarted = true;
+            
+            // Stop previous music completely before starting new one
+            soloSong.pause();
+            soloSong.currentTime = 0; 
+            
+            if(!isMuted) usSong.play();
+            
+            document.getElementById('us-gallery-section').style.opacity = '1';
+            runUsLoop();
+        }
+
+        let usIndex = 0;
+        function runUsLoop() {
+            let usSlides = document.getElementsByClassName("usSlides");
+            for (let k = 0; k < usSlides.length; k++) {
+                usSlides[k].classList.remove('pop-in');
+                usSlides[k].style.display = "none";
+            }
+            usIndex++;
+            if (usIndex > usSlides.length) usIndex = 1;
+            usSlides[usIndex-1].classList.add('pop-in');
+            setTimeout(runUsLoop, 3000);
+        }
+
+        function toggleAllMusic() {
+            isMuted = !isMuted;
+            if (isMuted) {
+                msgSong.pause(); soloSong.pause(); usSong.pause();
+            } else {
+                if (usStarted) usSong.play();
+                else if (messageFinished) soloSong.play();
+                else msgSong.play();
+            }
+        }
+
+        function startFloatingIcons() {
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('heart');
+                item.innerHTML = ['🌸', '✨', '💖', '🎂', '🥳', '🎈'][Math.floor(Math.random() * 6)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = '25px';
+                item.style.animationDuration = '4s';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 4000);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
